@@ -1,0 +1,15 @@
+/* STYLE TOKENS: placeholder neutral look. Replace everything here when a style is learned (see docs/STYLE_LEARNING.md).
+   Add the style's fonts as @font-face with local files in this folder; never rely on system fonts. */
+:root {
+  --W: 2560px; --H: 1440px;               /* frame size (match the project timeline) */
+  --ground: #2a2a2a;                      /* background */
+  --primary: #e8e8e8;                     /* main shape / character colour */
+  --accent: #4aa3ff;                      /* highlight colour */
+  --text: #ffffff;  --text-2: #b8b8b8;    /* text, secondary text */
+  --strike: #ff3b30;                      /* strike-through cross */
+  --strike-filter: drop-shadow(6px 7px 10px rgba(0,0,0,0.45));
+}
+.shadow   { filter: drop-shadow(16px 14px 26px rgba(0,0,0,0.5)); }
+.shadow-s { filter: drop-shadow(10px 9px 16px rgba(0,0,0,0.45)); }
+.txt   { font-family: sans-serif; font-weight: 700; color: var(--text); white-space: nowrap; text-shadow: 4px 5px 10px rgba(0,0,0,0.5); }
+.quote { font-family: sans-serif; font-style: italic; font-weight: 700; color: var(--text); text-align: center; }

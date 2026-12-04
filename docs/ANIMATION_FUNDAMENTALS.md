@@ -1,0 +1,72 @@
+# Animation fundamentals (style-independent)
+
+These rules hold for every style. A learned style changes the **look** (colours, fonts, shapes, shadows, the exact
+ease curves of its tools, entrance distances). It does not change these rules unless the user says so for that style.
+They were distilled from many review rounds with a demanding motion designer; each one exists because breaking it
+got a revision note.
+
+## 1. Camera
+
+1. **One move, keyed on the first and last frame.** A camera move starts accelerating on frame 0 and settles on the
+   last frame. Never "still, then a sudden acceleration" (a move that starts at frame 18, or `sine.in` glued to
+   `power2.out`).
+2. **Fastest frame = the first frame of a real on-screen event**: an element appearing, a line starting to draw, a row
+   highlighting, a stressed word. Never peak on nothing (a midpoint, the middle of a line).
+   ```js
+   K.span(tl, "#zoom", { scale: 1 }, { scale: 1.17 }, 0, L, 26);   // fastest on frame 26, when the quote starts
+   ```
+3. **Steep S-curve.** A soft ease (peak speed under ~2.5x the average) reads as linear. `K.peakEase` peaks ~2.7x,
+   `K.CAM` ~4x.
+4. **No camera pulse per element.** One S-curve on the big beat, then a slow steady linear drift (`K.steady`) until
+   the next big beat. Several pulses read as "stuttery".
+5. **"Zoom" means scale only.** No tilt or pan unless asked.
+6. **Two moves in one comp** (tilt, then zoom) = two `K.span`s on nested wrappers, each first to last frame, each with
+   its own event peak.
+7. **Verify peaks numerically before rendering** (HYPERFRAMES_TECHNICAL.md section 5).
+
+## 2. Fake 3D
+
+- Build the camera as nested wrappers, one per move, each with its own `transform-origin`.
+- Each depth layer moves by **the same curve and keys**, distance scaled by a depth factor: background ~0.15,
+  mid-ground (icons behind a character) ~0.55, hero/character 1.0. Further back moves less.
+- With a tilt-up, far layers start lower and travel less than the hero: that parallax sells the 3D.
+- Any drift that belongs to the camera move (a character sliding while the camera zooms) uses **exactly** the
+  camera's keys and curve. A drift that finishes before the zoom reads as jerky.
+
+## 3. Framing
+
+- When the user draws a box on a frame ("frame it like this"), map the box to comp pixels, then solve the origin so
+  the box centre `c` lands on the frame centre `t` at scale `s`:
+  `O = (t - s*c) / (1 - s)` per axis (`K.originFor(c, t, s)`), `s` = frame width / box width or gentler.
+- A zoom **out** that should keep the focal point centred: scale down about the frame centre, no y shift. Don't drift
+  back to the top.
+- Give the eye one focal point. Highlight a result right where the eye already is.
+- Overlapping elements: things that sit "behind" a character are behind it in paint order.
+- Same-kind assets get the same box size (all icons one size), not normalised by visible content.
+
+## 4. Timing
+
+- Every frame moves. No still frames anywhere in a comp; a steady drift carries quiet stretches.
+- Entrances 45-60 f (at 30 fps) with easing; faster reads as rushed.
+- Give each item time to read before the next transition (a short label needs ~40 f on screen before it is covered).
+- Events come from the voice-over: an element appears a few frames **before** the word that names it.
+
+## 5. Text
+
+- **Labels** (non-quote text) fade up as **one block** (`K.block`), never word by word.
+- **Quotes** rise word by word (`K.words`), centred lines, max ~3 lines.
+- Text is set in the style's own fonts, loaded from local files. Never rely on system fonts.
+- When the user names a weight ("lighter"), step one weight (ExtraBold -> SemiBold), not a different family.
+
+## 6. Joins and layering
+
+- Two touching MGs that should flow: one clip. The outgoing scene blurs and darkens behind while the next builds on
+  top. No 1-frame gaps.
+- Looks the editor applies on the timeline (texture, grain, glow adjustment clips) are **not** baked into the HTML.
+  Ask what the style puts above the MG in the edit.
+
+## 7. Revisions
+
+- Collect each note, restate it in concrete terms (frames, sizes, which element), and apply only on the user's go.
+- A request for a small addition is an **addition**. Never redo an approved move to make room for it.
+- When a note reveals a pattern, fix every scene built the same way and say so.

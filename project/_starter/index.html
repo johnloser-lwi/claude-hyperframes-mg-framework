@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- STARTER SCENE (style-neutral). mk.sh copies this into every new scene. It shows the house motion rules working with
+     whatever style is in assets/style/: one camera move keyed on the first and last frame that peaks on an event,
+     fake-3D depth layers, a label block, a quote word rise, a strike cross. Replace the content; keep the structure.
+     Timing is in FRAMES (K.f converts). 120 f at 29.97 = 4.004 s. -->
+<html lang="en" data-fps="29.97">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=2560, height=1440" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/engine/base.css" />
+    <link rel="stylesheet" href="assets/style/style.css" />
+    <script src="assets/engine/core.js"></script>
+    <script src="assets/style/style.js"></script>
+    <style>
+      /* scene-only layout. Colours, fonts, shadows come from style tokens (var(--...)), never hard-coded here. */
+      #Lbg .m, #Lfg .m { transform-origin: 1280px 620px; }          /* camera aims at the card centre */
+      #grid { position: absolute; inset: -200px; opacity: .35;
+        background-image: linear-gradient(var(--text-2) 2px, transparent 2px), linear-gradient(90deg, var(--text-2) 2px, transparent 2px);
+        background-size: 160px 160px; }
+      #card { position: absolute; left: 980px; top: 380px; width: 600px; height: 480px; border-radius: 36px;
+        background: var(--primary); }
+      #cardx { left: 1280px; top: 620px; }
+      #label { position: absolute; left: 1280px; top: 1010px; transform: translateX(-50%); font-size: 84px; color: var(--text); }
+      #quote { position: absolute; left: 1280px; top: 180px; transform: translateX(-50%); font-size: 72px; color: var(--accent); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="4.004" data-width="2560" data-height="1440">
+      <div class="ground"></div>   <!-- the render keeps alpha: paint the ground (or use a .bgvid video) -->
+      <!-- depth layers: each .L holds one .m that the camera moves. Far layers move less (fake 3D). -->
+      <div id="Lbg" class="L full"><div class="m full"><div id="grid"></div></div></div>
+      <div id="Lfg" class="L full"><div class="m full" data-layout-ignore>
+        <div id="card" class="shadow"></div>
+        <div id="cardx" class="tx" data-w="600" data-h="480"></div>
+        <div id="label" class="txt nowrap">Label fades up as one block</div>
+        <div id="quote" class="quote nowrap"><span class="w">"Quotes</span> <span class="w">rise</span> <span class="w">word</span> <span class="w">by</span> <span class="w">word"</span></div>
+      </div></div>
+    </div>
+    <script>
+      K.setup();
+      const tl = gsap.timeline({ paused: true });
+      const L = 120;                       // last frame of the comp
+      const CARD = 12, LABEL = 40, QUOTE = 70, CROSS = 96;   // event frames (from the VO / marker plan)
+
+      K.rise(tl, "#card", CARD);
+      K.block(tl, "#label", LABEL);
+      K.words(tl, "#quote .w", QUOTE);
+      K.drawCross(tl, "#cardx", CROSS);
+
+      // CAMERA: one move per layer keyed on frame 0 and frame L, fastest exactly on the card's first frame on screen.
+      // Same curve for every layer, distance scaled by depth (bg 0.15, fg 1) = fake 3D parallax.
+      [["#Lbg", 0.15], ["#Lfg", 1.0]].forEach(([id, d]) =>
+        K.span(tl, id + " > .m", { scale: 1, y: 120 * d }, { scale: 1 + 0.12 * d, y: 0 }, 0, L, CARD));
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+# OS
+.DS_Store
+# installed / generated
+node_modules/
+.venv/
+.hyperframes/
+project/_ss/
+project/renders/*
+!project/renders/.gitkeep
+__pycache__/
+# client reference material stays local (the framework ships empty)
+references/*/*
+!references/*/.gitkeep
+references/notes.md

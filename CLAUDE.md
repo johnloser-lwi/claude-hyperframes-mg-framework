@@ -4,30 +4,45 @@ You are building motion graphics (MGs) for a video editor as HTML + GSAP pages r
 This folder is an **empty framework**: the motion engine and the animation fundamentals are here, the **look** is not.
 The look is learned from references the user provides.
 
+## The user is not technical
+
+README.md is written for someone with no computer knowledge: they put files in folders, type a few sentences, and
+give notes. **You do everything technical yourself**: setup, installs, file conversion, renders, placing on the
+timeline. Never ask them to open Terminal or run a command. Talk in plain words (no paths, flags, codecs). If
+something on their machine is missing, say what it is in one plain sentence and ask before installing it.
+
 ## Start of every session
 
-1. Read `docs/ANIMATION_FUNDAMENTALS.md` (rules that hold for every style) and `docs/HYPERFRAMES_TECHNICAL.md`.
-2. Look at `style/STYLE.md`:
+1. **Set yourself up silently if needed.** If `project/node_modules` is missing, run the Setup below first. If node
+   (22+), ffmpeg/ffprobe or python3 is missing, tell the user in plain words and ask before installing (Homebrew).
+2. Read `docs/ANIMATION_FUNDAMENTALS.md` (rules that hold for every style) and `docs/HYPERFRAMES_TECHNICAL.md`.
+3. Look at `style/STYLE.md`:
    - **Missing** (only `STYLE.template.md` exists) = no style learned yet. Look in `references/` and its subfolders
-     (`stills/ videos/ fonts/ assets/ templates/`, `notes.md`):
-     - no files in any of them: tell the user the framework is ready and ask for references (stills, a video of finished MGs if they
-       have one, fonts, character/icon PNGs, template exports) and point them to README.md Step 3, which says exactly how.
-       Don't build production MGs on the placeholder style.
+     (`stills/ videos/ fonts/ assets/ templates/`):
+     - no files in any of them: say the kit is ready and ask them to put examples in the folders, as README.md
+       section 3 describes (pictures in stills, clips in videos, fonts, characters/icons in assets). Don't build
+       production MGs on the placeholder style.
      - has files: follow `docs/STYLE_LEARNING.md` (inventory, look, motion, style pack, style test, approval).
    - **Present**: the style is learned. Read it, then build with it.
-3. Follow `docs/REVIEW_WORKFLOW.md` for every build and revision.
+4. Follow `docs/REVIEW_WORKFLOW.md` for every build and revision.
 
-The user follows README.md (written for them). Its phrases map to:
-- "Set up this kit." -> run the Setup below, confirm node 22+, ffmpeg, python3; report anything missing.
-- "Learn the style in references/." -> docs/STYLE_LEARNING.md, steps 0-4.
+The user's phrases (from README.md) map to:
+- "Learn the style in references." -> docs/STYLE_LEARNING.md, steps 0-4.
+- Anything they tell you about the style in chat (sizes, colours, what they add in their edit) -> save it to
+  `references/notes.md` and use it. Frame size / frame rate: if not 2560x1440 / 29.97, set `--W/--H` in style.css,
+  the viewport meta + root data-width/height + html data-fps in project/_starter/index.html, pass `--fps` to
+  ss_render.py. If they never said, ask once before the first MG.
 - "The style is approved." -> write the date into style/STYLE.md ("Approved by the user on"), then build with it.
-- "Build an MG called X, N frames ..." -> mk.sh X, build, check, verify peaks, look at frames, ss_render.py X X.
+- "Make an animation called X, N seconds ... the word ... at about 1 second" -> convert seconds/timecodes to frames
+  yourself; scene folder name = X in snake_case; mk.sh, build, check, verify peaks, look at frames, ss_render.py.
+  Tell them it is ready in project > renders, in plain words.
+- "Make the animation for the yellow marker at <timecode>" -> read the marker, length and words from Resolve.
+- "Put it on the timeline." -> HYPERFRAMES_TECHNICAL.md section 7.
 - "go ahead" -> apply the collected review notes.
-- "re-render all scenes" -> project/ss_all.sh.
-If notes.md gives a frame size / frame rate other than 2560x1440 / 29.97, set `--W/--H` in style.css, the viewport
-meta + root data-width/height + html data-fps in project/_starter/index.html, and pass `--fps` to ss_render.py.
+- "Re-render all the animations." -> project/ss_all.sh.
+- They will name reference pictures by plain names ("the icon list picture"): match to the files in references/.
 
-## Setup (once per machine)
+## Setup (you run it; once per kit copy)
 
 ```bash
 cd project && npm install                      # hyperframes 0.9.69 (pinned)
@@ -68,6 +83,6 @@ tools/       extract_palette.py, char_geometry.py, track_color.py (+ requirement
 project/     package.json, _template/, _starter/, mk.sh, sync.sh, ss_render.py, ss_all.sh, sheet.sh, renders/
 ```
 
-A trained example of this framework (one client's style, scenes, review frames and notes) lives at
-`Greg Harrelson/Claude HyperFrames MG Kit (Greg Harrelson)/` next to this folder. Read it to see what a finished style
-pack and real scenes look like; don't copy its look into another style.
+A trained copy of this framework (one client's style pack, scenes, review frames and notes) may exist next to
+this folder or in a client folder; the user will point you to it if they want it used as an example. Never copy one
+client's look into another style.

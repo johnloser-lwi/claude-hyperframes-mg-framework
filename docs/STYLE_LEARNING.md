@@ -6,8 +6,8 @@ it. The engine and ANIMATION_FUNDAMENTALS.md stay the same; only `style/` change
 
 ## 0. Inventory
 
-List everything in `references/` (subfolders `stills/ videos/ fonts/ assets/ templates/`, plus `notes.md`; the
-user was told how to fill them in README.md Step 3) and sort it:
+List everything in `references/` (subfolders `stills/ videos/ fonts/ assets/ templates/`, plus `notes.md`, which you write from what
+the user tells you in chat; the user was told how to fill the folders in README.md section 3) and sort it:
 
 | Kind | Used for |
 |---|---|
@@ -80,4 +80,4 @@ Rules:
 
 Every review note about the look goes into STYLE.md (and style.css/js); every note about motion that applies to all
 styles goes into ANIMATION_FUNDAMENTALS.md. A trained style folder (style pack + example scenes + review frames +
-notes) can be copied out as its own kit, like `Greg Harrelson/Claude HyperFrames MG Kit (Greg Harrelson)`.
+notes) is a duplicate of the whole framework folder, renamed after the client.
